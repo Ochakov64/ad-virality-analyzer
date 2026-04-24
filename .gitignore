@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Model weights (too large — downloaded on first run)
+model_cache/
+
+# Result binaries and videos (large / potentially copyrighted)
+results/**/*.npy
+results/**/*.mp4
+results/**/*.wav
+results/**/*.tsv
+
+# Keep result JSON, PNGs, and suggestions — they're lightweight and useful
+!results/**/*.json
+!results/**/*.png
+!results/**/*.txt
+
+# TRIBE v2 source (cloned by setup.sh / Dockerfile)
+tribev2_repo/
+
+# Temp files
+*.log
+.DS_Store
+test_video*.mp4
+gangnam_style.*

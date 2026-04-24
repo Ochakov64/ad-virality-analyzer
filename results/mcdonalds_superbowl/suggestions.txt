@@ -1,0 +1,21 @@
+✂  CUT / SHORTEN
+*Note: While the TRIBE report flagged "None detected" for weak segments, the "Strong Segments" timeline ends at 25.2s, leaving the final 4.89s outside the high-activation window. To maintain the 100 Virality Score, treat these inactive zones as optimization targets.*
+
+1.  **Trim the Outro (25.2s – 30.09s):** The high-activation window concludes at 25.2s. The remaining 4.89s shows no strong neural engagement. **Action:** Cut the video to black or freeze-frame at 25.5s to prevent retention decay at the tail end.
+2.  **Compress the Transition Gap (21.4s – 23.3s):** This 1.9s interval falls outside the "Strong Segments" list (0.0–21.4s and 23.3–25.2s). **Action:** Accelerate the cut or add a hard transition at 21.4s to bridge the drop in activation before spiking again at 23.3s.
+3.  **Tighten Audio Mix (25.0s – 25.2s):** The final strong segment is short (1.9s). **Action:** Ensure any call-to-action (CTA) or final punchline lands exactly at 23.3s–25.0s and fades out by 25.2s, avoiding a "drawn-out" ending that the brain has already stopped processing.
+4.  **Reduce Visual Clutter (Post-21.4s):** Attention ACC is low (0.007 Z-score). **Action:** If the video contains text overlays or graphics in the 21.4s–25.2s window, simplify them. The brain is relying on Social cues (0.818 Z-score), not cognitive attention, so keep the focus on the speaker's face.
+
+⚡  KEEP / AMPLIFY
+1.  **The Face-First Hook (0.0s – 21.4s):** This segment carries a massive **Social/Faces activation of 0.818**, the highest metric in the report. **Action:** Do not change the camera angle or framing in the first 21 seconds. The brain is engaging via social mirroring; keep the subject's face visible and centered to maintain this 98.1% retention.
+2.  **The Emotional Peak (3.9s):** This is the recorded **Peak Emotional Moment**. **Action:** Ensure sound design (SFX, music swell, or audio emphasis) aligns perfectly here. Do not add text overlays that compete with facial expressions at this exact timestamp.
+
+🎬  HOOK FIX
+**Not Required (Score: 100/100)**
+The Hook Score is already maximal. The 0.0s–21.4s strong segment confirms the opening immediately captures Social processing areas. Do not alter the first 3 seconds.
+
+📐  STRUCTURE
+**Recommendation: Trim Total Duration to 26s**
+The video's strong neural activation effectively ends at 25.2s, but the file runs to 30.09s. This 5-second "dead zone" risks lowering the organic retention score over time as algorithms penalize tail-end drop-off.
+*   **Target Length:** 25.5s – 26.0s.
+*   **Rationale:** By ending immediately after the last strong segment (23.3s–25.2s), you maximize the "density" of neural activation per second. This preserves the 100/100 Virality Score and prevents the **Attention ACC (0.007)** from dropping further during the unengaging outro.
