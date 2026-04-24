@@ -31,7 +31,7 @@ pip install -e ".[plotting]" --quiet
 cd ..
 
 echo "Installing analysis dependencies..."
-pip install nilearn matplotlib pandas rich --quiet
+pip install nilearn matplotlib pandas rich anthropic ollama --quiet
 
 echo ""
 echo "Done. Activate with:  source .venv/bin/activate"
