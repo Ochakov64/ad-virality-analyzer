@@ -63,8 +63,8 @@ def extract_emotion_timeline(preds: np.ndarray, roi_vertices: dict) -> tuple:
     """
     preds: (n_timesteps, n_vertices)
     Returns:
-      timeline: {roi_name: [ReLU(Z) per timestep]}  — 0=baseline, >0=above average
-      raw_z:    {roi_name: [Z per timestep]}         — for virality scoring
+      timeline: {roi_name: [ReLU(Z) per timestep]}  — used for scoring
+      raw_z:    {roi_name: [Z per timestep]}         — full curve, used for plots
     """
     mean    = preds.mean(axis=1, keepdims=True)
     std     = preds.std(axis=1, keepdims=True) + 1e-8

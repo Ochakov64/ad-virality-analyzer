@@ -70,12 +70,42 @@ def print_summary(result: dict):
     print("=" * w + "\n")
 
 
+def _compute_raw_z_from_npy(npy_path: Path, roi_keys: list) -> dict | None:
+    """Load raw brain preds and recompute Z-scores for plotting (no ReLU clip)."""
+    if not npy_path.exists():
+        return None
+    from analyze import get_emotion_roi_vertices
+    preds = np.load(npy_path)
+    mean  = preds.mean(axis=1, keepdims=True)
+    std   = preds.std(axis=1, keepdims=True) + 1e-8
+    preds_z = (preds - mean) / std
+    try:
+        roi_vertices = get_emotion_roi_vertices()
+    except Exception:
+        return None
+    raw: dict = {}
+    n_left = preds_z.shape[1] // 2
+    for roi_name, vertices in roi_vertices.items():
+        if roi_name not in roi_keys:
+            continue
+        valid = [v for v in vertices if v < preds_z.shape[1]]
+        if not valid:
+            continue
+        raw[roi_name] = preds_z[:, valid].mean(axis=1).tolist()
+    return raw if raw else None
+
+
 def plot_timeline(result: dict, out_path: Path):
     timeline  = result["timeline"]
     scores    = result["scores"]
     n         = result["n_timesteps"]
     tr        = result.get("tr_sec", 2.0)
     time_axis = np.arange(n) * tr
+
+    # Use raw Z-scores from .npy for plotting so the full curve (including
+    # below-baseline dips) is visible. Falls back to stored timeline if unavailable.
+    npy_path = out_path.parent / "results.npy"
+    plot_data = _compute_raw_z_from_npy(npy_path, list(timeline.keys())) or timeline
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(14, 8),
                                    gridspec_kw={"height_ratios": [2, 1]})
@@ -87,23 +117,22 @@ def plot_timeline(result: dict, out_path: Path):
     )
     fig.suptitle(f"Emotional Analysis — {display_name}", fontsize=13, fontweight="bold")
 
-    for roi, values in timeline.items():
+    for roi, values in plot_data.items():
         t = time_axis[:len(values)]
         ax1.plot(t, values, label=LABELS.get(roi, roi),
                  color=COLORS.get(roi, "#95a5a6"), linewidth=1.5, alpha=0.7)
 
-    # Peak-per-second curve: max across all 5 dimensions at each timestep
+    # Peak-per-second curve: ReLU-clipped peak Z (virality signal, always ≥ 0)
     peak = scores.get("peak_per_sec")
     if peak:
         t = time_axis[:len(peak)]
         ax1.plot(t, peak, color="#1a1a1a", linewidth=2.5, alpha=0.95,
                  label="Peak (virality signal)", linestyle="-")
 
-    ax1.axhline(0.0, color="gray", linestyle="--", linewidth=0.8, alpha=0.5, label="Brain baseline (Z=0)")
+    ax1.axhline(0.0, color="gray", linestyle="--", linewidth=1.0, alpha=0.6, label="Brain baseline (Z=0)")
     ax1.set_xlabel("Time (seconds)")
-    ax1.set_ylabel("Activation (ReLU Z-score above baseline)")
+    ax1.set_ylabel("Z-score (above/below brain average)")
     ax1.set_title("Emotion Region Activation Over Time")
-    ax1.set_ylim(bottom=0)
     ax1.legend(loc="upper right", fontsize=8.5)
     ax1.grid(alpha=0.25)
 
@@ -117,7 +146,7 @@ def plot_timeline(result: dict, out_path: Path):
     ax2.set_xticks(range(len(keys)))
     ax2.set_xticklabels([LABELS.get(k, k).replace(" (", "\n(") for k in keys], fontsize=8.5)
     ax2.set_ylabel("Mean Activation (ReLU Z-score)")
-    ax2.set_ylim(bottom=0)
+    ax2.set_ylim(bottom=0, top=max(vals) * 1.25 if vals else 1.0)
     ax2.grid(axis="y", alpha=0.25)
     ax2.set_title(f"Overall Profile  |  Virality Score: {scores['virality_proxy']}/100  [{scores['label']}]")
 
