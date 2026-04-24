@@ -99,11 +99,11 @@ def plot_timeline(result: dict, out_path: Path):
         ax1.plot(t, peak, color="#1a1a1a", linewidth=2.5, alpha=0.95,
                  label="Peak (virality signal)", linestyle="-")
 
-    ax1.axhline(0.0, color="gray", linestyle="--", linewidth=0.8, alpha=0.5, label="Brain baseline")
+    ax1.axhline(0.0, color="gray", linestyle="--", linewidth=0.8, alpha=0.5, label="Brain baseline (Z=0)")
     ax1.set_xlabel("Time (seconds)")
     ax1.set_ylabel("Activation (ReLU Z-score above baseline)")
     ax1.set_title("Emotion Region Activation Over Time")
-    ax1.set_ylim(0.0, 2.5)
+    ax1.set_ylim(bottom=0)
     ax1.legend(loc="upper right", fontsize=8.5)
     ax1.grid(alpha=0.25)
 
@@ -117,7 +117,7 @@ def plot_timeline(result: dict, out_path: Path):
     ax2.set_xticks(range(len(keys)))
     ax2.set_xticklabels([LABELS.get(k, k).replace(" (", "\n(") for k in keys], fontsize=8.5)
     ax2.set_ylabel("Mean Activation (ReLU Z-score)")
-    ax2.set_ylim(0.0, 2.5)
+    ax2.set_ylim(bottom=0)
     ax2.grid(axis="y", alpha=0.25)
     ax2.set_title(f"Overall Profile  |  Virality Score: {scores['virality_proxy']}/100  [{scores['label']}]")
 
