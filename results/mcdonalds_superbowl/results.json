@@ -212,10 +212,10 @@
       0.5965714454650879
     ],
     "peak_timestep": 4,
-    "virality_proxy": 100,
+    "virality_proxy": 81.9,
     "label": "VIRAL",
     "hook_score": 100,
-    "retention_virality_organic": 98.1,
-    "retention_virality_ad": 100
+    "retention_virality_organic": 65.4,
+    "retention_virality_ad": 74.9
   }
 }

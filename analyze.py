@@ -110,16 +110,16 @@ def compute_scores(timeline: dict, raw_z: dict) -> dict:
     social_relu = float(np.mean(list(timeline.get("social_faces", [0.40]))))
     social_mult = max(0.5, np.sqrt(social_relu / 0.40))
 
-    # Z ceiling 1.0 — strong fMRI activation for engaging content, clamped 0-100
+    # Z ceiling 1.5 — leaves headroom above Super Bowl-tier content
     virality_adj = virality_z * social_mult
-    virality_pct = round(max(0, min(100, virality_adj / 1.0 * 100)), 1)
+    virality_pct = round(max(0, min(100, virality_adj / 1.5 * 100)), 1)
 
     return {
         "per_roi":        mean_scores,
         "peak_per_sec":   peak_per_sec.tolist(),
         "peak_timestep":  peak_timestep,
         "virality_proxy": virality_pct,
-        "label":          "VIRAL" if virality_pct > 70 else "HIGH" if virality_pct > 50 else "MEDIUM" if virality_pct > 30 else "LOW",
+        "label":          "VIRAL" if virality_pct > 75 else "HIGH" if virality_pct > 55 else "MEDIUM" if virality_pct > 30 else "LOW",
     }
 
 
