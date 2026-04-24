@@ -79,7 +79,13 @@ def plot_timeline(result: dict, out_path: Path):
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(14, 8),
                                    gridspec_kw={"height_ratios": [2, 1]})
-    fig.suptitle(f"Emotional Analysis — {Path(result['video']).name}", fontsize=13, fontweight="bold")
+    video_path = Path(result["video"])
+    display_name = (
+        video_path.parent.name.replace("_", " ").title()
+        if video_path.name == "video.mp4"
+        else video_path.name
+    )
+    fig.suptitle(f"Emotional Analysis — {display_name}", fontsize=13, fontweight="bold")
 
     for roi, values in timeline.items():
         t = time_axis[:len(values)]
@@ -161,7 +167,9 @@ def plot_brain(result: dict, preds_path: Path, out_dir: Path):
             cmap="hot",
             norm_percentile=95,
         )
-        fig.suptitle(f"{Path(result['video']).name} — {label}", fontsize=10)
+        vp = Path(result["video"])
+        dn = vp.parent.name.replace("_", " ").title() if vp.name == "video.mp4" else vp.name
+        fig.suptitle(f"{dn} — {label}", fontsize=10)
         out = out_dir / fname
         fig.savefig(out, dpi=150, bbox_inches="tight")
         plt.close(fig)
